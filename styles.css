@@ -1,0 +1,126 @@
+*, *::before, *::after{
+    box-sizing: border-box;
+}
+
+body{
+    margin: 0;
+    display:  grid inline;
+    justify-content: center;
+    align-items: center;
+    background-color: #BDBDBD;
+    height: 100vh;
+    width: 100vw;
+    /*100 voiew height and width put them in center*/
+}
+
+.emoji{
+    --emoji-size: 200px;
+    margin: 1rem;
+    width: var(--emoji-size);
+    height: var(--emoji-size);
+}
+
+.head{
+    border-radius: 50%;
+    height: 100%;
+    width: 100%;
+    background-color: rgb(198, 166, 24);
+    overflow: hidden;
+    /*we dont want anything thats on the face to overlap the face and go beyond it*/
+    position: relative;
+    /*everything inside of head is going to be absolutely positioned inside ou head, so we need to make sure that the parent is relative*/
+    z-index: -1;
+    /*since fask mask has z index -1 and strap has z index -2, straps appear behind*/
+}
+
+.eyes{
+    position: absolute;
+    top: calc(var(--emoji-size)*.25);
+    left: calc(var(--emoji-size)*.5);
+    transform: translateX(-50%);
+}
+
+.eye{
+    position: absolute;
+    width: calc(var(--emoji-size)*.085);
+    height: calc(var(--emoji-size)*.11);
+    background-color: black;
+    border-radius: 50%;
+}
+
+.eye-left{
+    left: calc(var(--emoji-size)*-.2);
+}
+
+.eye-right{
+    right: calc(var(--emoji-size)*-.2);
+}
+/*adjust the left of left one and right of right one rather than changing the neg to positive*/
+
+.mouth{
+    position: absolute;
+    bottom: calc(var(--emoji-size)*.15);
+    left: calc(var(--emoji-size)*.5);
+    transform: translateX(-50%);
+    background-color: black;
+}
+
+.smile{
+    --mouth-height: calc(var(--emoji-size)*0.3);
+    width: calc(var(--emoji-size)*0.6);
+    height: var(--mouth-height);
+    border-radius: 5% 5% var(--mouth-height) var(--mouth-height); /*for smile*/
+}
+
+.open-mouth{
+    width: calc(var(--emoji-size)*.25);
+    height: calc(var(--emoji-size) *.3);
+    border-radius: 50%;
+}
+
+.face-mask{
+    left: calc(var(--emoji-size)*.2);
+    /*subtract from the left, half of our width. so .5-.25=.25*/
+    transform: none;
+    width: calc(var(--emoji-size)*.6);
+    height: calc(var(--emoji-size)*.35);
+    border-radius: 10%;
+    background-color: white;
+    border: calc(var(--emoji-size)*.02) solid #999;
+    
+}
+
+.strap{
+    position: absolute;
+    background-color: white;
+    border: calc(var(--emoji-size)*.02) solid #999;
+    width: calc(var(--emoji-size)*.5);
+    height: calc(var(--emoji-size)*.1);
+    z-index: -2;
+    
+}
+
+.strap-top-left{
+    transform: rotate(20deg);
+    top: calc((var(--emoji-size))*-.07);
+    left: calc(var(--emoji-size)*-.4);
+}
+
+.strap-top-right{
+    transform: rotate(-20deg);
+    top: calc((var(--emoji-size))*-.07);
+    right: calc(var(--emoji-size)*-.4);
+    /*change left to right and rotation  in opp direction*/
+}
+
+.strap-bottom-left{
+    transform: rotate(-30deg);
+    bottom: calc((var(--emoji-size))*-.07);
+    left: calc(var(--emoji-size)*-.4);
+}
+
+.strap-bottom-right{
+    transform: rotate(30deg);
+    bottom: calc((var(--emoji-size))*-.07);
+    right: calc(var(--emoji-size)*-.4);
+}
